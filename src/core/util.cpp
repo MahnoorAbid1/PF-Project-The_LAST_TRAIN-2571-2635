@@ -1,9 +1,9 @@
 #include "util.h"
+#include <iostream>
 #include <cstdlib>
 using namespace std;
 
 // Primitive helper utilities, clamping, and screen control
-int clampInt(int val, int minVal, int maxVal){
 int clampInt(int val, int minVal, int maxVal){
     if (val > maxVal){
         return maxVal;
@@ -16,8 +16,8 @@ int clampInt(int val, int minVal, int maxVal){
 // eg: energy = clampInt(energy + 25, 0, 100) energy defined in main_core file
 
 void trimWhitespace(char* str) { //removes spaces, tabs, nextline char
-    len = 0;
-    while (str[len] != '/0'){
+    int len = 0;
+    while (str[len] != '\0'){
         len++;
     }
     while (len > 0 && (str[len-1] == ' ' || str[len - 1] == '\n' || str[len-1] == '\t' || str[len - 1] == '\r' )){
@@ -31,7 +31,7 @@ bool stringEquals(const char* a, const char* b){
     while (a[i] != '\0' && b[i] != '\0'){
         if (a[i] != b[i])
             {return false;}
-        i++}
+        i++;}
 
     return a[i] == b[i];
 
@@ -44,7 +44,6 @@ void printHeader(const char* title) {   //prints title between two lines of ***
 }
 
 void clearScreen(){
-    void clearScreen() {
     #ifdef _WIN32
         system("cls");
     #else

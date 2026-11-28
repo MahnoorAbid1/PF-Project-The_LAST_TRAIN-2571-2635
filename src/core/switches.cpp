@@ -1,5 +1,6 @@
 #include "switches.h"
 #include "util.h"
+#include "physics.h"
 
 // Door lock mechanics, lifts, and cabinet verification without structures
 bool canUseLift1(int fromFloor, int toFloor){ //only allows movemoent from 1 to 2 or 2 to 1
@@ -41,17 +42,10 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
         return false; //checks if player has fuse. if not, it stops and returns false
     }
     removeItem(inventory, inventoryCount, ENT_FUSE); //if fuse is present, it removes it
-    objectives[OBJ_FUSE_INSTALLED] = true;
-    applyScoreDelta(score, SCORE_INSTALL_FUSE);
-    return true;
     objectives[OBJ_FUSE_INSTALLED] = true; //ticks checkbox that fuse has been installed
     applyScoreDelta(score, SCORE_INSTALL_FUSE); //gives player 20 points bcz score of installing fuse is 20 pts
     return true; //proves that the code worked
 }
-
-bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES]);
-
-
 //to open cabinet you need the right code
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES]){
     if (objectives[OBJ_CLUE_4] == false || objectives[OBJ_CLUE_2] == false || objectives[OBJ_CLUE_7] == false)
