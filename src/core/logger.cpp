@@ -137,7 +137,7 @@ void writeGameSummaryReport(const char* filename,
     } else {
         file << "RESULT: DEFEAT\n";
     }
-    file << "Final score: " << score << "\n"; 
+    file << "Final score : " << score << "\n"; 
     file << "Remaining Energy: " << remainingEnergy << "\n";
     file << "Remaining Time: " << remainingTime << "\n\n"; //writes each value with a label
 
