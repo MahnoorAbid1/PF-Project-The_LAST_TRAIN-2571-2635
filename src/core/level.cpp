@@ -3,6 +3,8 @@
 #include "physics.h"
 #include <fstream>  //For reading files 
 #include <cstring>    //For using strlen which counts the letters in a line
+#include <cstdlib>   //For atoi (turns text into a number e.g "100" to 100)
+#include <iomanip>  //For setw (so that it can limit how many letters are read)
 using namespace std;
 
 // Modular implementation using primitive arrays for map parsing and verification
@@ -169,5 +171,67 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
     //Step 9: Close the file
     file.close();
     return FloorsFound == NUM_FLOORS;                     //True only if all 5 floors were successfully read
+}
+
+
+//Sets up the player at the start it reads energy, time etc from initial state
+//Initially everything else is empty
+//It returns true if the file was successfully read and false otherwise
+bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft){
+    
+    // 1st Step: Set up the default values of the player
+    playerFloor=1; //Starts in the first room of first floor
+    playerRoom=1;
+    energy= INITIAL_ENERGY;
+    time= INITIAL_TIME;
+    score= INITIAL_SCORE; // Values come from config.h
+    emergencyTripsLeft=0; // No emergency card obtained yet
+
+    //Bag is empty initially
+    inventoryCount=0;
+    for (int i=0; i < MAX_INVENTORY_CAPACITY; i++){
+        inventory[i]=ENT_NONE; //Initialises every element in the inventory to ' '
+    }
+    
+    // No goals completed yet
+    for (int i=0; i < NUM_OBJECTIVES; i++){
+        objectives[i]=false; //Every goal starts as not done yet
+    }
+
+    // 2nd Step: open the file to read
+    ifstream file(filename);
+    if (!file.is_open()){
+        return false;  //File doesn't exist
+    }
+
+    // 3rd Step: Read the file as a pair but one at a time, e.g "INITIAL_ENERGY:" and "100"
+    char key[MAX_NAME_LEN]; //Left side e.g INITIAL_ENERGY
+    char value[MAX_NAME_LEN]; //Right side e.g 100
+
+    while ( file >> setw(MAX_NAME_LEN) >> key >> setw(MAX_NAME_LEN) >> value){ //setw is used so that arrays dont overflow
+
+        int Number= atoi(value); //Converts text to number (gives 0 if it isn't a num)
+
+        if (strcmp(key, "INITIAL_ENERGY:")== 0 ){ //when two texts are same strcmp gives zero
+            if ( Number >=1 && Number <=MAX_ENERGY ){ //Checks if value is b/w 1 and 100
+                energy=Number;   //If true then use it (else, energy stays at the default 100)
+            }
+        }
+        else if (strcmp(key, "INITIAL_TIME:")== 0 ){
+            if ( Number >=1 && Number <=MAX_TIME ){ //Checks if value is b/w 1 and 50
+                time=Number; //If true then use it (else, time stays at the default 50)
+            }
+        }
+        else if (strcmp(key, "INITIAL_SCORE:")== 0 ){ 
+            if ( Number >=0){ //Checks if value is 0 or more
+                score=Number; //If true then use it (else, score stays at the default 0)
+            }
+        }
+        //All the other lines e.g CAT_RESCUED: NO is skipped bcz it already holds empty/false
+    }
+
+    // final step: Close the file
+    file.close();
+    return true;
 }
 
