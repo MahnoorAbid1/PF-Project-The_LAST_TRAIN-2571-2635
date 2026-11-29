@@ -95,8 +95,11 @@ void runSimulation(int& playerFloor, int& playerRoom,
 
         if (checkEndConditions(energy, time, objectives)) { //after each command conditions are checked
             running = false; //if player is out of energy, time or has won or lost the game, game endss
-        }
-    }
+        }}
+        writeGameSummaryReport("./out/game_summary.txt",
+                       score, energy, time,
+                       objectives, victory);
+
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,

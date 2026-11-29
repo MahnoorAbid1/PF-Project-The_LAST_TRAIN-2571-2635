@@ -155,4 +155,5 @@ void writeGameSummaryReport(const char* filename,
                   //[X] Master Key collected
                   //[X] Clue digit 4 found
                   //[ ] Clue digit 2 found and so on
+    
 }
