@@ -121,6 +121,14 @@ else {
         if (checkEndConditions(energy, time, objectives)) { //after each command conditions are checked
             running = false; //if player is out of energy, time or has won or lost the game, game endss
         }}
+        bool victory = objectives[OBJ_MISSION_WON];
+            if (!victory) {
+                objectives[OBJ_MISSION_FAILED] = true;
+                            }
+
+    writeGameSummaryReport("./out/game_summary.txt",
+                           score, energy, time,
+                           objectives, victory);
         writeGameSummaryReport("./out/game_summary.txt",
                        score, energy, time,
                        objectives, victory);
