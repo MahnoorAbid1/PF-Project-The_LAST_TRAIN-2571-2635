@@ -81,7 +81,32 @@ void runSimulation(int& playerFloor, int& playerRoom,
                 applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME); 
             }
         }
-         else {
+    else if (stringEquals(command, "save")) {
+        if (saveGameStateToFile("./out/savegame.txt",
+                            playerFloor, playerRoom,
+                            energy, time, score,
+                            inventory, inventoryCount,
+                            objectives, emergencyTripsLeft,
+                            roomEntities, entityCounts)) {
+                 cout << "Game saved.\n";
+    } 
+    else {
+        cout << "Could not save the game.\n";
+    }
+}
+else if (stringEquals(command, "load")) {
+    if (loadGameStateFromFile("./out/savegame.txt",
+                              playerFloor, playerRoom,
+                              energy, time, score,
+                              inventory, inventoryCount,
+                              objectives, emergencyTripsLeft,
+                              roomEntities, entityCounts)) {
+        cout << "Game loaded.\n";
+    } else {
+        cout << "Could not load the game.\n";
+    }
+}
+else {
             cout << "Unknown command.\n";
         }
          if (playerFloor == 5 && playerRoom == 2 && //if player is in the train platform
