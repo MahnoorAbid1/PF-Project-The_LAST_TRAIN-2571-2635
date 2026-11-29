@@ -1,8 +1,8 @@
 ----- THE LAST TRAIN: GAME SUMMARY -----
 RESULT: DEFEAT
-Final score : 40
-Remaining Energy: 74
-Remaining Time: 32
+Final score : 60
+Remaining Energy: 65
+Remaining Time: 27
 
 OBJECTIVE CHECKLIST
 [X] Master Key collected
@@ -13,8 +13,8 @@ OBJECTIVE CHECKLIST
 [ ] Train Key acquired
 [X] Fuse collected
 [X] Fuse installed
-[ ] Lift Pass collected
-[ ] Lift 2 active
+[X] Lift Pass collected
+[X] Lift 2 active
 [ ] Passenger rescued
 [ ] Cat Carrier collected
 [ ] Cat secured
