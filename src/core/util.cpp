@@ -44,10 +44,10 @@ void printHeader(const char* title) {   //prints title between two lines of ***
 }
 
 void clearScreen(){
-    #ifdef _WIN32
-        system("cls");
+    #ifdef _WIN32  //# means that is preprocessor. it is handled b4 compiler acts. this says if _WIN32 is defined (to check if it is a window operating system bcz cls is the command for window)
+        system("cls"); //system() gives the command to the operating system. cls here means to wipe the screen
     #else
-        system("clear");
+        system("clear"); //command for linux
     #endif
 }
 

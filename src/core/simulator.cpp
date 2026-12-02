@@ -81,7 +81,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
                 applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME); 
             }
         }
-    else if (stringEquals(command, "save")) {
+        else if (stringEquals(command, "save")) {
         if (saveGameStateToFile("./out/savegame.txt",
                             playerFloor, playerRoom,
                             energy, time, score,
@@ -89,24 +89,24 @@ void runSimulation(int& playerFloor, int& playerRoom,
                             objectives, emergencyTripsLeft,
                             roomEntities, entityCounts)) {
                  cout << "Game saved.\n";
-    } 
-    else {
+        } 
+        else {
         cout << "Could not save the game.\n";
-    }
-}
-else if (stringEquals(command, "load")) {
-    if (loadGameStateFromFile("./out/savegame.txt",
+        }
+        }
+        else if (stringEquals(command, "load")) {
+        if (loadGameStateFromFile("./out/savegame.txt",
                               playerFloor, playerRoom,
                               energy, time, score,
                               inventory, inventoryCount,
                               objectives, emergencyTripsLeft,
                               roomEntities, entityCounts)) {
         cout << "Game loaded.\n";
-    } else {
+        } else {
         cout << "Could not load the game.\n";
-    }
-}
-else {
+        }
+        }
+        else {
             cout << "Unknown command.\n";
         }
          if (playerFloor == 5 && playerRoom == 2 && //if player is in the train platform
@@ -126,7 +126,7 @@ else {
                 objectives[OBJ_MISSION_FAILED] = true;
                             }
 
-    writeGameSummaryReport("./out/game_summary.txt",
+        writeGameSummaryReport("./out/game_summary.txt",
                            score, energy, time,
                            objectives, victory);
         writeGameSummaryReport("./out/game_summary.txt",
